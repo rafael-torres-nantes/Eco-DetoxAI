@@ -1,0 +1,526 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Pacotes essenciais ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, positioning, calc}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
+\tcbuselibrary{skins,breakable}
+
+% ---------------------------------------------------------------
+% Paleta e estilos
+% ---------------------------------------------------------------
+\definecolor{blocoA}{HTML}{1B4965}
+\definecolor{blocoB}{HTML}{C77D24}
+\definecolor{blocoC}{HTML}{8C4A5F}
+\definecolor{blocoR}{HTML}{3F6B4A}
+\definecolor{cinza}{HTML}{4A4A4A}
+
+\titleformat{\section}{\large\bfseries\color{blocoA}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{cinza}}{\thesubsection}{0.6em}{}
+
+\newtcolorbox{regra}[1][]{
+  colback=blocoA!4, colframe=blocoA!60, boxrule=0.6pt,
+  left=6pt, right=6pt, top=5pt, bottom=5pt, arc=2pt, #1}
+
+\newtcolorbox{prompt}[1][]{
+  colback=black!3, colframe=black!25, boxrule=0.5pt,
+  fontupper=\ttfamily\small, breakable,
+  left=6pt, right=6pt, top=5pt, bottom=5pt, arc=1pt, #1}
+
+% --- Margens ---
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=2cm}
+
+% --- Cabeçalho e rodapé ---
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\fancyhead[L]{\small Project - Detox AI}
+\fancyhead[R]{\small UFMS / Facom}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Seções com linha (estilo dos relatórios anteriores) ---
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}[\titlerule]
+
+% --- Comandos auxiliares ---
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\bm{#1}}
+
+\begin{document}
+% -----------------------------------------------------------------------------
+%  CAPA
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+
+  {\large \textbf{Mato Grosso do Sul}}\\[0.3cm]
+  {\large Faculdade de Computação}\\[0.3cm]
+  {\large Engenharia de Computação }\\[2cm]
+
+  \rule{\linewidth}{0.5pt}\\[0.4cm]
+  {\LARGE \textbf{Projeto Pessoal - Detox AI}}\\[0.4cm]
+  {\Large Protocolo 60/25/15} \\[0.4cm]
+  \rule{\linewidth}{0.5pt}\\[2cm]
+
+  \begin{minipage}{0.6\textwidth}
+    \begin{flushleft}
+      \textbf{Alunos:}\\
+      Rafael Torres Nantes\\
+      \textbf{Data} 04/06/2026
+    \end{flushleft}
+  \end{minipage}
+
+  \vfill
+  {\large Campo Grande --- MS}\\[0.2cm]
+  {\large \today}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+\section{Definição do sistema}
+
+O protocolo é definido em frações da duração total $T$ da sessão, não em
+minutos absolutos. Isso o torna invariante de escala: vale para 60, 120 ou
+240 minutos sem alteração estrutural.
+
+Uma sessão é uma sequência ordenada de quatro blocos disjuntos:
+\[
+  S = \langle A, B, C, R \rangle,
+  \qquad
+  t_A = 0{,}50\,T,\quad
+  t_B = 0{,}25\,T,\quad
+  t_C = 0{,}15\,T,\quad
+  t_R = 0{,}10\,T .
+\]
+
+A cada instante $t$ associa-se um nível de permissão de IA
+$\iota(t) \in \{0,1,2\}$:
+\[
+  \iota(t) =
+  \begin{cases}
+    0 & \text{(proibida)} \quad t \in A \cup R \\
+    1 & \text{(socrática restrita)} \quad t \in B \\
+    2 & \text{(irrestrita)} \quad t \in C
+  \end{cases}
+\]
+
+\subsection{Orçamento de assistência}
+
+\[
+  \phi_0 = \frac{t_A + t_R}{T} = 0{,}60,
+  \qquad
+  \phi_1 = \frac{t_B}{T} = 0{,}25,
+  \qquad
+  \phi_2 = \frac{t_C}{T} = 0{,}15 .
+\]
+
+A reconstrução $R$ ocorre sem IA e por isso integra o orçamento autônomo de
+60\%. Os 25\% de auditoria e os 15\% irrestritos permanecem exatamente como
+especificado.
+
+\subsection{Invariante de fechamento}
+
+O sistema \emph{não} é monotônico em $\iota$. Ele é \emph{ancorado}: a sessão
+abre e fecha em $\iota = 0$.
+\[
+  \iota(0) = 0,
+  \qquad
+  \iota \ \text{não decrescente em } [0,\, t_A + t_B + t_C],
+  \qquad
+  \iota(T) = 0 .
+\]
+Dentro do núcleo assistido nenhum degrau pode ser antecipado. E toda sessão
+termina em condição autônoma: é esse fechamento que impede que a
+assistência do bloco $C$ seja confundida com aprendizado.
+
+\subsection{Linha do tempo}
+
+\begin{center}
+\begin{tikzpicture}[x=1.2mm, y=1mm]
+
+  \fill[blocoA] (0,0)  rectangle (50,9);
+  \fill[blocoB] (50,0) rectangle (75,9);
+  \fill[blocoC] (75,0) rectangle (90,9);
+  \fill[blocoR] (90,0) rectangle (100,9);
+
+  \node[white, font=\footnotesize\bfseries] at (25,4.5)   {A --- 50\%};
+  \node[white, font=\footnotesize\bfseries] at (62.5,4.5) {B --- 25\%};
+  \node[white, font=\scriptsize\bfseries]   at (82.5,4.5) {C};
+  \node[white, font=\scriptsize\bfseries]   at (95,4.5)   {R};
+
+  \foreach \x in {0,50,75,90,100} {
+    \draw[cinza] (\x,0) -- (\x,-2);
+    \node[below, font=\scriptsize, color=cinza] at (\x,-2) {\x\%};
+  }
+
+  \node[above, font=\scriptsize, color=blocoA] at (25,9.5)   {$\iota = 0$};
+  \node[above, font=\scriptsize, color=blocoB] at (62.5,9.5) {$\iota = 1$};
+  \node[above, font=\scriptsize, color=blocoC] at (82.5,9.5) {$\iota = 2$};
+  \node[above, font=\scriptsize, color=blocoR] at (95,9.5)   {$\iota = 0$};
+
+  \node[below, font=\scriptsize, text width=48mm, align=center, color=cinza]
+    at (25,-7) {Tentativa autônoma\\(falha produtiva)};
+  \node[below, font=\scriptsize, text width=26mm, align=center, color=cinza]
+    at (62.5,-7) {Diagnóstico\\do erro};
+  \node[below, font=\scriptsize, text width=18mm, align=center, color=cinza]
+    at (82.5,-7) {Uso irrestrito\\15\%};
+  \node[below, font=\scriptsize, text width=18mm, align=center, color=cinza]
+    at (95,-12.5) {Reconstrução\\10\%};
+
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, blocoA!80]
+    (0,-19) -- (50,-19);
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, blocoR!80]
+    (90,-19) -- (100,-19);
+  \node[below, font=\scriptsize\bfseries, color=cinza] at (50,-24)
+    {orçamento autônomo: $\phi_0 = 60\%$};
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.8em}
+
+\subsection{Instanciações}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\textbf{$T$ (min)} & \textbf{$A$ (50\%)} & \textbf{$B$ (25\%)} & \textbf{$C$ (15\%)} & \textbf{$R$ (10\%)} \\
+\midrule
+30  & 15  & 8  & 4  & 3  \\
+45  & 22  & 11 & 7  & 5  \\
+60  & 30  & 15 & 9  & 6  \\
+90  & 45  & 22 & 14 & 9  \\
+120 & 60  & 30 & 18 & 12 \\
+150 & 75  & 38 & 22 & 15 \\
+180 & 90  & 45 & 27 & 18 \\
+240 & 120 & 60 & 36 & 24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+Abaixo de $T = 30$ min o protocolo perde validade: $t_R$ fica curto demais
+para que a reconstrução seja um teste real, e $t_A$ não alcança o patamar em
+que a falha se torna produtiva.
+
+\newpage
+\section{Por que funciona: dopamina e recompensa variável}
+
+Uma sessão de IA irrestrita não vicia pela quantidade de ajuda que entrega. Vicia pela
+incerteza de cada resposta: às vezes acerta de primeira, às vezes exige três tentativas,
+às vezes erra. Essa variabilidade é o mesmo mecanismo que sustenta caça-níqueis e
+notificação de rede social: reforço de razão variável, o padrão de recompensa mais
+resistente à extinção que existe em condicionamento operante.
+
+\begin{regra}
+\textbf{Recompensa imprevisível dispara mais dopamina que recompensa certa.} Um sistema
+de IA sob uso irrestrito entrega exatamente esse padrão: resposta boa, mediana ou
+perfeita, em ordem que o usuário não controla nem prevê
+(Seção~\ref{sec:fundamentacao}, ref.~\ref{ref:clarkzack}).
+\end{regra}
+
+Isso muda o que o bloco $C$ precisa ser. Não é reduzido porque IA "atrapalha o
+aprendizado" em abstrato: é reduzido porque a janela precisa fechar antes que o padrão
+de recompensa variável vire hábito.
+
+Repetição de estímulo de alta recompensa desloca a linha de base. Prazer e dor são
+processados pela mesma região do cérebro e competem pelo mesmo fiel de balança: cada
+pico empurra esse fiel para o lado do prazer, e o efeito colateral é precisar de mais
+estímulo depois para sentir o mesmo alívio, e de mais desconforto durante a ausência
+dele (Seção~\ref{sec:fundamentacao}, ref.~\ref{ref:lembke}).
+
+\begin{regra}
+\textbf{Os blocos $A$ e $R$ não são punição.} São o reset do fiel da balança. Sessão sem
+esse reset empurra o próximo bloco $C$ a pedir mais estímulo para entregar o mesmo
+alívio de antes.
+\end{regra}
+
+\newpage
+\bigskip
+\begin{center}
+{\scriptsize\bfseries\color{cinza} OS QUATRO BLOCOS}\\[2pt]
+\rule{0.4\textwidth}{0.3pt}
+\end{center}
+
+\section{Bloco A: Tentativa autônoma ($\iota = 0$, 50\%)}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llp{8.4cm}@{}}
+\toprule
+\textbf{Sub} & \textbf{Fração} & \textbf{Atividade} \\
+\midrule
+$A_1$ & $t_A/6$   & Especificação escrita antes de qualquer código ou leitura:
+entradas, saídas, casos de borda, plano em pseudocódigo. Os testes são
+escritos aqui, por você. \\
+$A_2$ & $2t_A/3$  & Tentativa. Múltiplas abordagens são preferíveis a uma só
+bem-sucedida --- a geração de variantes, inclusive erradas, é o ativo do
+método. \\
+$A_3$ & $t_A/6$   & Registro de falhas: cada tentativa, com a hipótese que a
+motivou e o motivo do colapso. Matéria-prima do bloco $B$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{regra}
+\textbf{Admitido em $A$:} documentação oficial, código-fonte da biblioteca,
+livro-texto, seus próprios registros anteriores.\\
+\textbf{Proibido em $A$:} qualquer LLM, autocompletar assistido por modelo,
+agente de código, busca por solução pronta.
+\end{regra}
+
+\subsection{Condição de aborto}
+
+Se após $t_A/4$ não houver \emph{nenhuma hipótese testável} formulada, o
+problema não é falta de esforço, é ausência de conhecimento prévio
+ativável. A falha produtiva pressupõe base anterior.
+\[
+  \neg \exists\, h \text{ testável em } t_A/4
+  \;\Longrightarrow\;
+  \langle A,B,C,R \rangle \ \mapsto \ \langle \text{exemplo resolvido},\, A',\, B,\, C,\, R \rangle
+\]
+
+\newpage
+\section{Bloco B: Auditoria socrática ($\iota = 1$, 25\%)}
+
+O objeto de estudo em $B$ não é o problema. É o \emph{seu erro}. A IA
+diagnostica, não resolve. Quatro níveis, $t_B/4$ cada, sem salto de degrau.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}clp{8.2cm}@{}}
+\toprule
+\textbf{Nível} & \textbf{Nome} & \textbf{O que a IA pode devolver} \\
+\midrule
+$L_0$ & Localização & Apenas em que ponto o raciocínio quebra. Sem correção. \\
+$L_1$ & Nomeação   & Apenas o nome do conceito ou estrutura ausente. Sem aplicá-lo ao seu caso. \\
+$L_2$ & Analogia   & Um problema isomorfo mais simples, resolvido, com dados diferentes. A transposição é sua. \\
+$L_3$ & Revelação  & A solução --- acompanhada da justificativa de cada decisão, não apenas do artefato. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{regra}
+Alcançar $L_3$ marca a sessão com \textbf{dívida cognitiva pendente},
+quitável apenas em $R$.
+\end{regra}
+
+\subsection{Prompt de abertura do bloco B}
+
+\begin{prompt}
+Você é meu auditor socrático. Regras invioláveis nesta conversa:
+
+1. Nunca me dê a solução final, nem código pronto, nem a correção direta.\\
+2. Responda com perguntas ou com a menor dica que me destrave.\\
+3. Antes de qualquer coisa, me pergunte o que eu já tentei e por quê.\\
+4. Quando eu acertar, me peça a justificativa antes de confirmar.\\
+5. Se eu insistir na resposta, recuse e ofereça uma dica menor.\\
+
+Estamos no nivel L0. Só suba de nivel quando eu escrever "subir".\\
+
+Contexto: [problema]
+Minhas tentativas e por que falharam: [registro do bloco A3]
+\end{prompt}
+
+\newpage
+\section{Bloco C: Uso irrestrito ($\iota = 2$, 15\%)}
+
+Janela curta e deliberadamente insuficiente para terceirizar a solução
+inteira. Serve a:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+  \item Refatoração
+  \item Exploração de alternativas
+  \item Geração de casos de teste adversariais
+  \item Discussão de trade-offs
+  \item Ampliação de contexto do domínio
+\end{itemize}
+
+\begin{regra}
+A brevidade de $C$ é a salvaguarda. Uma janela irrestrita longa reproduz a
+condição experimental que degradou o desempenho não assistido em 17\%
+(Seção~\ref{sec:fundamentacao}, ref.~\ref{ref:bastani}).
+\end{regra}
+
+\newpage
+\section{Bloco R: Reconstrução ($\iota = 0$, 10\%)}
+
+Arquivo em branco. Tudo que veio da IA é apagado. Você reescreve de memória.
+
+\begin{regra}
+\textbf{Invariante do sistema.} Nenhum artefato sai da sessão sem atravessar
+$R$. Um trecho que você não consegue reescrever sem consulta não foi
+aprendido, foi assistido. Ele retorna à fila.
+\end{regra}
+
+Seja $\mathcal{O}$ o conjunto de artefatos produzidos e
+$\mathcal{R}:\mathcal{O}\to\{0,1\}$ o resultado da reconstrução:
+\[
+  \mathcal{O}^{*} = \{\, o \in \mathcal{O} \;:\; \mathcal{R}(o) = 1 \,\},
+  \qquad
+  \mathcal{O} \setminus \mathcal{O}^{*} \longrightarrow \text{fila de revisão}.
+\]
+
+\newpage
+\section{Matriz de permissões}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Ação} & \textbf{$A$} & \textbf{$B$} & \textbf{$C$} & \textbf{$R$} \\
+ & {\scriptsize $\iota{=}0$} & {\scriptsize $\iota{=}1$} & {\scriptsize $\iota{=}2$} & {\scriptsize $\iota{=}0$} \\
+\midrule
+Consultar documentação oficial            & sim & sim & sim & não \\
+Perguntar onde o raciocínio falha         & não & sim & sim & não \\
+Pedir o nome de um conceito ausente       & não & sim & sim & não \\
+Pedir exemplo análogo resolvido           & não & $L_2$ & sim & não \\
+Receber a solução completa                & não & $L_3$ & sim & não \\
+Gerar código de primeira versão           & não & não & sim & não \\
+Autocompletar por modelo ligado           & não & não & sim & não \\
+Colar código sem passar por $R$           & não & não & não & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\bigskip
+\begin{center}
+{\scriptsize\bfseries\color{cinza} AVALIAÇÃO E EVIDÊNCIA}\\[2pt]
+\rule{0.4\textwidth}{0.3pt}
+\end{center}
+
+\section{Métricas}
+
+\subsection{Taxa de resolução autônoma}
+\[
+  \rho = \frac{\#\{\text{problemas resolvidos dentro de } A\}}
+              {\#\{\text{problemas tentados}\}},
+  \qquad
+  \rho^{*} \in [0{,}50;\ 0{,}70].
+\]
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+  \item $\rho > 0{,}85$ --- dificuldade baixa demais; a sessão confirma o que
+        já se sabe em vez de ensinar.
+  \item $\rho < 0{,}30$ --- dificuldade alta demais ou pré-requisito ausente;
+        aplicar a condição de aborto da Seção~2.
+\end{itemize}
+
+\subsection{Taxa de reconstrução}
+\[
+  \delta = \frac{\#\{o : \mathcal{R}(o) = 1\}}
+                {\#\{o \text{ que passou por } L_3 \text{ ou } C\}},
+  \qquad
+  \delta^{*} \geq 0{,}90 .
+\]
+$\delta$ é a métrica de honestidade do sistema. $\rho$ pode ser inflada
+escolhendo problemas fáceis; $\delta$ não pode ser inflada de forma alguma.
+
+\subsection{Profundidade média de dica}
+\[
+  \bar{L} = \frac{1}{n}\sum_{i=1}^{n} L_i .
+\]
+Tendência decrescente de $\bar{L}$ para um mesmo nível de dificuldade é o
+sinal mais confiável de progresso real.
+
+\subsection{Aderência ao orçamento}
+\[
+  \varepsilon = \left| \frac{t_A^{\text{real}} + t_R^{\text{real}}}{T} - 0{,}60 \right|,
+  \qquad \varepsilon^{*} \leq 0{,}05 .
+\]
+O modo de falha mais comum não é abandonar o método: é a erosão silenciosa
+de $\phi_0$, sessão após sessão, até o protocolo virar uso livre com etapas
+decorativas.
+
+\newpage
+\section{Espaçamento entre sessões}
+
+Cada problema resolvido reentra na fila em $\{1, 3, 7, 21\}$ dias, sempre pela
+mesma regra: tentativa de memória antes de qualquer consulta.
+\[
+  \tau(k) \in \{1, 3, 7, 21\}~\text{dias},
+  \qquad
+  \iota = 0 \text{ obrigatório na reentrada}.
+\]
+Refazer do zero um problema já resolvido tem maior rendimento por minuto do
+que resolver um problema novo. É contraintuitivo, e é por isso que quase
+ninguém faz.
+
+\newpage
+\section{Fundamentação}
+\label{sec:fundamentacao}
+
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2.2em, itemsep=3pt]
+  \item \textbf{Bloco $A$ --- falha produtiva.} Sinha, T. \& Kapur, M. (2021).
+        \emph{When Problem Solving Followed by Instruction Works: Evidence for
+        Productive Failure}. Review of Educational Research, 91(5), 761--798.
+        Meta-análise de 53 estudos e 166 comparações; efeito a favor de
+        resolver-antes-de-instruir, $g = 0{,}36$, crescente com a fidelidade
+        ao desenho.
+
+  \item \label{ref:bastani} \textbf{Blocos $B$ e $C$ --- salvaguardas no
+        tutor.} Bastani, H. et al. (2025). \emph{Generative AI Without Guardrails Can Harm Learning}.
+        PNAS, 122(26). Ensaio randomizado; chatbot sem restrição reduziu o
+        desempenho não assistido em 17\%, dano anulado pela versão com
+        salvaguardas.
+
+  \item \textbf{Bloco $R$ --- dívida cognitiva.} Kosmyna, N. et al. (2025).
+        \emph{Your Brain on ChatGPT}. arXiv:2506.08872. Conectividade neural
+        mais fraca e falha de recordação do próprio texto entre usuários de
+        LLM.
+
+  \item \textbf{Espaçamento e autotestagem.} Dunlosky, J. et al. (2013).
+        \emph{Improving Students' Learning With Effective Learning
+        Techniques}. Psychological Science in the Public Interest, 14(1),
+        4--58. Prática distribuída e teste de prática como as duas únicas
+        técnicas de alta utilidade entre dez avaliadas.
+
+  \item \textbf{Descarregamento cognitivo.} Lee, H.-P. et al. (2025).
+        \emph{The Impact of Generative AI on Critical Thinking}. CHI '25.
+        Maior confiança na ferramenta associada a menor exercício de
+        pensamento crítico.
+
+  \item \label{ref:clarkzack} \textbf{Recompensa variável e dependência
+        comportamental.} Clark, L. \& Zack, M. (2023). \emph{Engineered Highs:
+        Reward Variability and Frequency as Potential Prerequisites of
+        Behavioural Addiction}. Addictive Behaviors, artigo 107626 (DOI:
+        10.1016/j.addbeh.2023.107626). Revisão do mecanismo de reforço de
+        razão variável em produtos digitais (jogo, rede social, notificação)
+        e seu paralelo com dependência de substância.
+
+  \item \label{ref:lembke} \textbf{Balanço prazer-dor.} Lembke, A. (2021).
+        \emph{Dopamine Nation: Finding Balance in the Age of Indulgence}.
+        Nova York: Dutton. Psiquiatra e chefe da clínica de dependência de
+        Stanford; formaliza o modelo de fiel de balança onde prazer e dor
+        competem pelo mesmo circuito neural, e onde exposição repetida a
+        estímulo de alta recompensa desloca a linha de base.
+\end{enumerate}
+
+\end{document}
