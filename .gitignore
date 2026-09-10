@@ -1,0 +1,21 @@
+# --- Dados que representam o uso de IA ---
+.claude/
+.superpowers/
+.gemini/
+.impeccable/
+CLAUDE.md
+GEMINI.md
+
+# --- Dado financeiro nunca é versionado ---
+*.xlsx
+*.xls
+*.csv
+
+# --- Arquivos temporarios ---
+tmp/
+output/
+
+# --- Saída do graphify — derivada, reconstruível a qualquer momento ---
+graphify-out/
+.graphifyignore
+.graphify/

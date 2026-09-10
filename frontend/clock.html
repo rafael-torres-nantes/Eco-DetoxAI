@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relógio 60/25/15</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <main class="painel">
+      <h1 class="titulo">Protocolo 60/25/15</h1>
+      <p class="subtitulo">Falha produtiva com auditoria socrática de IA</p>
+
+      <div class="presets-grupos">
+        <div class="presets-grupo">
+          <span class="presets-rotulo">Curtas</span>
+          <div class="presets" id="presets-curtas">
+            <button class="preset" type="button" data-minutos="30">30 min</button>
+            <button class="preset" type="button" data-minutos="45">45 min</button>
+            <button class="preset ativo" type="button" data-minutos="60">60 min</button>
+            <button class="preset" type="button" data-minutos="90">90 min</button>
+          </div>
+        </div>
+        <div class="presets-grupo">
+          <span class="presets-rotulo">Longas</span>
+          <div class="presets" id="presets-longas">
+            <button class="preset" type="button" data-minutos="120">120 min</button>
+            <button class="preset" type="button" data-minutos="150">150 min</button>
+            <button class="preset" type="button" data-minutos="180">180 min</button>
+            <button class="preset" type="button" data-minutos="240">240 min</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="relogio" id="relogio">
+        <svg class="anel" viewBox="0 0 200 200">
+          <circle class="anel-fundo" cx="100" cy="100" r="85" />
+          <path class="arco-a" id="arco-a"></path>
+          <path class="arco-b" id="arco-b"></path>
+          <path class="arco-c" id="arco-c"></path>
+          <circle class="anel-ponteiro" id="ponteiro" cx="100" cy="15" r="5"></circle>
+        </svg>
+        <div class="relogio-centro" aria-live="polite">
+          <span class="bloco-nome" id="bloco-nome">Bloco A</span>
+          <span class="tempo" id="tempo">54:00</span>
+          <span class="permissao" id="permissao">IA proibida</span>
+        </div>
+      </div>
+
+      <div class="legenda">
+        <div class="legenda-item"><span class="ponto ponto-a"></span>A — Tentativa autônoma (50% de T)</div>
+        <div class="legenda-item"><span class="ponto ponto-b"></span>B — Auditoria socrática (25% de T)</div>
+        <div class="legenda-item"><span class="ponto ponto-c"></span>C — Uso irrestrito (15% de T)</div>
+      </div>
+
+      <div class="controles">
+        <button id="iniciar" class="botao botao-primario" type="button">Começar</button>
+        <button id="pausar" class="botao" type="button" disabled>Pausar</button>
+        <button id="reiniciar" class="botao" type="button">Reiniciar</button>
+      </div>
+
+      <p class="nota-r" id="nota-r">Bloco R (10% de T) acontece depois deste relógio: reconstrução sem IA, sem contagem.</p>
+    </main>
+
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/counter.js"></script>
+  </body>
+</html>
