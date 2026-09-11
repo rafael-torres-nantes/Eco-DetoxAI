@@ -68,7 +68,7 @@ Sem servidor: o navegador carrega `clock.html`, que importa `utils.js` e depois 
    cd Project-DetoxAI/frontend
    python -m http.server 8000
    ```
-   Depois acesse `http://127.0.0.1:8000/clock.html`.
+   Depois acesse `http://localhost:8000/clock.html`.
 
 ## 🕵️ Dificuldades Encontradas
 
