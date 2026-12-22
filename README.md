@@ -1,4 +1,4 @@
-# Project-DetoxAI
+# Eco-DetoxAI
 
 ## 👨‍💻 Projeto desenvolvido por:
 [Rafael Torres Nantes](https://github.com/rafael-torres-nantes)
@@ -60,12 +60,12 @@ Sem servidor: o navegador carrega `clock.html`, que importa `utils.js` e depois 
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/rafael-torres-nantes/Project-DetoxAI.git
+   git clone https://github.com/rafael-torres-nantes/Eco-DetoxAI.git
    ```
 
 2. **Abra o relógio no navegador:**
    ```bash
-   cd Project-DetoxAI/frontend
+   cd Eco-DetoxAI/frontend
    python -m http.server 8000
    ```
    Depois acesse `http://localhost:8000/clock.html`.
